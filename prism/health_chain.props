@@ -1,0 +1,2 @@
+// P(premature EOL within the horizon), from the initial state.
+P=? [ F "dead" ]

@@ -1,0 +1,33 @@
+{
+  "shift_cell": "B0031.mat",
+  "shift_ambient_C": 43,
+  "n_cycles": 40,
+  "bands_present": [
+    "HEALTHY",
+    "DEGRADED"
+  ],
+  "accuracy_nominal": 0.7396,
+  "accuracy_shifted": 0.15,
+  "confidence_nominal": 0.7296,
+  "confidence_shifted": 0.9181,
+  "guard_acceptance_shifted": 1.0,
+  "confusion_matrix_shifted": [
+    [
+      6,
+      0,
+      0
+    ],
+    [
+      34,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ]
+  ],
+  "risk_vs_envelope": null,
+  "interpretation": "Real thermal shift (24->43 degC) on the frozen G1 model. The shift concentrates on the DEGRADED band, where the model is weakest. Whether confidence falls determines if a runtime monitor could detect the drift."
+}

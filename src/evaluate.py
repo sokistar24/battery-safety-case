@@ -154,9 +154,9 @@ def main() -> None:
     pd.DataFrame({
         "true_state": y_test,
         "predicted_state": preds,
-        "p_LOW": probs[:, 0],
-        "p_NORMAL": probs[:, 1],
-        "p_HIGH": probs[:, 2],
+        "p_HEALTHY": probs[:, 0],
+        "p_DEGRADED": probs[:, 1],
+        "p_NEAR_EOL": probs[:, 2],
         "max_confidence": probs.max(axis=1),
         "correct": preds == y_test,
     }).to_csv(RESULTS / "test_predictions.csv", index=False)

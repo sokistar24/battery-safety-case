@@ -1,0 +1,89 @@
+{
+  "description": "Probabilistic abstraction alpha(s, s_est) = P(estimated SoH band | true SoH band), from the held-out confusion matrix.",
+  "band_order": [
+    "HEALTHY",
+    "DEGRADED",
+    "NEAR_EOL"
+  ],
+  "band_codes": [
+    0,
+    1,
+    2
+  ],
+  "alpha": {
+    "HEALTHY": {
+      "HEALTHY": 0.65,
+      "DEGRADED": 0.2,
+      "NEAR_EOL": 0.15
+    },
+    "DEGRADED": {
+      "HEALTHY": 0.26087,
+      "DEGRADED": 0.434783,
+      "NEAR_EOL": 0.304348
+    },
+    "NEAR_EOL": {
+      "HEALTHY": 0.037736,
+      "DEGRADED": 0.056604,
+      "NEAR_EOL": 0.90566
+    }
+  },
+  "alpha_matrix": [
+    [
+      0.65,
+      0.2,
+      0.15
+    ],
+    [
+      0.26087,
+      0.434783,
+      0.304348
+    ],
+    [
+      0.037736,
+      0.056604,
+      0.90566
+    ]
+  ],
+  "provenance": {
+    "confusion_matrix": [
+      [
+        13,
+        4,
+        3
+      ],
+      [
+        6,
+        10,
+        7
+      ],
+      [
+        2,
+        3,
+        48
+      ]
+    ],
+    "observations_per_true_band": [
+      20,
+      23,
+      53
+    ],
+    "total_observations": 96
+  },
+  "error_decomposition": {
+    "total_observations": 96,
+    "correct": 71,
+    "overall_accuracy": 0.7396,
+    "optimistic_errors": 11,
+    "pessimistic_errors": 14,
+    "optimistic_fraction": 0.1146,
+    "pessimistic_fraction": 0.1458,
+    "worst_case_NEAR_EOL_as_HEALTHY": 2
+  },
+  "safety_interpretation": "Optimistic errors (predicting a healthier band than truth) are the safety hazard: the manager over-stresses an aged cell. Pessimistic errors are safe but waste capacity. The closed-loop model turns the optimistic mass into physical risk and the pessimistic mass into lost availability.",
+  "assumptions": [
+    "The four pooled G1 cells share operating conditions (24 degC, 2A discharge), so their confusion matrices may be combined.",
+    "The test set is representative of the G1 operational condition; other conditions (temperature, load) are treated as distribution shift, not covered by this abstraction.",
+    "A sensor-noise model is applied to the features; the noise level is a stated deployment-realism assumption.",
+    "Probabilities are point estimates from a finite sample and carry sampling uncertainty (quantified by the bootstrap stage)."
+  ]
+}

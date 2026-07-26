@@ -1,4 +1,4 @@
-true_state,predicted_state,p_LOW,p_NORMAL,p_HIGH,max_confidence,correct
+true_state,predicted_state,p_HEALTHY,p_DEGRADED,p_NEAR_EOL,max_confidence,correct
 0,1,0.28242084,0.5669196,0.15065955,0.5669196,False
 0,2,0.31731194,0.17275101,0.50993705,0.50993705,False
 1,1,0.24533989,0.45532158,0.2993386,0.45532158,True

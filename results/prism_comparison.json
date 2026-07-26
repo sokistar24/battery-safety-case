@@ -1,0 +1,25 @@
+{
+  "horizon": 20,
+  "tolerance": 0.0001,
+  "all_agree": true,
+  "by_initial_band": {
+    "HEALTHY": {
+      "exact": 0.19417472,
+      "prism": 0.19417515,
+      "abs_diff": 4.321152628494751e-07,
+      "agree": true
+    },
+    "DEGRADED": {
+      "exact": 0.59062971,
+      "prism": 0.5906307,
+      "abs_diff": 9.847825463982218e-07,
+      "agree": true
+    },
+    "NEAR_EOL": {
+      "exact": 0.82331213,
+      "prism": 0.82331213,
+      "abs_diff": 5.551115123125783e-16,
+      "agree": true
+    }
+  }
+}

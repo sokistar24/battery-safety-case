@@ -1,0 +1,41 @@
+{
+  "threshold": 0.7,
+  "beta": 0.53125,
+  "horizon": 20,
+  "alpha_guarded": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.166667,
+      0.166667,
+      0.666667
+    ],
+    [
+      0.025,
+      0.0,
+      0.975
+    ]
+  ],
+  "by_initial_band": {
+    "HEALTHY": {
+      "unguarded": 0.194175,
+      "guarded": 0.10949,
+      "change": -0.084684
+    },
+    "DEGRADED": {
+      "unguarded": 0.59063,
+      "guarded": 0.367314,
+      "change": -0.223315
+    },
+    "NEAR_EOL": {
+      "unguarded": 0.823312,
+      "guarded": 0.688439,
+      "change": -0.134873
+    }
+  },
+  "failsafe_model": "On rejection the fail-safe applies a gentle default policy that never over-stresses; fade is baseline only. Guarded fade = beta * alpha_guarded-driven fade + (1-beta) * baseline.",
+  "caveat": "The guard's premise fails for DEGRADED (Stage 9); overall risk change aggregates a real improvement on HEALTHY/NEAR_EOL with a degraded middle-band abstraction."
+}

@@ -1,0 +1,47 @@
+{
+  "horizon": 20,
+  "n_resamples": 2000,
+  "confidence": 0.95,
+  "n_test_samples": 96,
+  "by_initial_band": {
+    "HEALTHY": {
+      "initial_band": "HEALTHY",
+      "point_estimate": 0.19417436607418312,
+      "bootstrap_mean": 0.1901877337245988,
+      "bootstrap_median": 0.18827906607710104,
+      "ci_lower": 0.13205827568982276,
+      "ci_upper": 0.25283772258330145,
+      "ci_width": 0.12077944689347869,
+      "relative_width": 0.6220154046870205,
+      "std_error": 0.031297241149886995,
+      "n_resamples": 2000,
+      "confidence": 0.95
+    },
+    "DEGRADED": {
+      "initial_band": "DEGRADED",
+      "point_estimate": 0.5906288669972598,
+      "bootstrap_mean": 0.576974367730024,
+      "bootstrap_median": 0.5738961821982864,
+      "ci_lower": 0.43212572991563225,
+      "ci_upper": 0.7159256181894044,
+      "ci_width": 0.2837998882737721,
+      "relative_width": 0.48050460133552664,
+      "std_error": 0.07443997680555837,
+      "n_resamples": 2000,
+      "confidence": 0.95
+    },
+    "NEAR_EOL": {
+      "initial_band": "NEAR_EOL",
+      "point_estimate": 0.8233116182185382,
+      "bootstrap_mean": 0.8144721616453262,
+      "bootstrap_median": 0.8233116182185382,
+      "ci_lower": 0.7063798467933504,
+      "ci_upper": 0.9151455715673456,
+      "ci_width": 0.20876572477399513,
+      "relative_width": 0.25356829680809967,
+      "std_error": 0.05710225969148882,
+      "n_resamples": 2000,
+      "confidence": 0.95
+    }
+  }
+}
