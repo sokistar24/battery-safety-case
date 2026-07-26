@@ -1,0 +1,29 @@
+{
+  "n_test": 96,
+  "accuracy": 0.7396,
+  "per_class": {
+    "HEALTHY": {
+      "precision": 0.619,
+      "recall": 0.65,
+      "f1": 0.6341,
+      "support": 20
+    },
+    "DEGRADED": {
+      "precision": 0.5882,
+      "recall": 0.4348,
+      "f1": 0.5,
+      "support": 23
+    },
+    "NEAR_EOL": {
+      "precision": 0.8276,
+      "recall": 0.9057,
+      "f1": 0.8649,
+      "support": 53
+    }
+  },
+  "mean_max_confidence": 0.7296,
+  "double_jump_errors": {
+    "true_HEALTHY_pred_NEAR_EOL": 3,
+    "true_NEAR_EOL_pred_HEALTHY": 2
+  }
+}

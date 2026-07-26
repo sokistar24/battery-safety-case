@@ -1,0 +1,4 @@
+,pred_HEALTHY,pred_DEGRADED,pred_NEAR_EOL
+true_HEALTHY,13,4,3
+true_DEGRADED,6,10,7
+true_NEAR_EOL,2,3,48

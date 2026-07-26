@@ -44,6 +44,25 @@ TRAIN_FRACTION = 0.70
 VAL_FRACTION = 0.15
 TEST_FRACTION = 0.15
 
+# --- sensor noise model ----------------------------------------------------
+# An on-board battery manager estimates health from noisy operational
+# sensors, not from a lab-grade full-discharge curve. We model that sensing
+# channel explicitly: Gaussian noise added to each feature, in units of that
+# feature's standard deviation across the dataset. This is a deployment-
+# realism assumption, stated as one - and it is the direct analogue of the
+# camera-noise abstraction in the TaxiNet study, where perception error
+# entered through the sensor rather than the label.
+#
+# The label is derived from the TRUE measured capacity; only the features the
+# classifier sees are perturbed. So the noise produces genuine perception
+# error - the classifier misreads health from a noisy signal - which is
+# exactly the error the closed-loop analysis is built to quantify. Without
+# it, SoH-from-a-clean-discharge-curve is near-deterministic and the analysis
+# is vacuous (see probe_separability.py: ~1.0 restores a ~77% operating
+# point with real off-diagonal confusion).
+SENSOR_NOISE_SD = 1.0        # in per-feature standard-deviation units
+NOISE_SEED = 20260724
+
 # --- paths -----------------------------------------------------------------
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DATA_RAW = PROJECT_ROOT / "data" / "raw"
